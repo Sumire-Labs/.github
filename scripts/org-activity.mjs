@@ -78,9 +78,11 @@ function calendarBody(data) {
   }
   // Draw rear cells before front cells so taller columns occlude correctly.
   let body = text(32, 40, 'Sumire Labs', 'font-size="24" font-weight="500"');
-  body += text(32, 68, 'Public repository activity', `font-size="16" fill="${ink.secondary}"`);
+  body += text(32, 68, 'Public repository activity · last 365 days', `font-size="16" fill="${ink.secondary}"`);
   body += cells.sort((a, b) => a.depth - b.depth).map(cell => cell.markup).join('') + months.join('');
-  body += text(32, 332, 'Default branches · logarithmic height', `font-size="14" fill="${ink.muted}"`);
+  body += text(48, 216, 'Sun', `font-size="14" text-anchor="end" fill="${ink.muted}" ${mono}`);
+  body += text(104, 264, 'Sat', `font-size="14" text-anchor="end" fill="${ink.muted}" ${mono}`);
+  body += text(32, 332, 'Daily commits · logarithmic height', `font-size="14" fill="${ink.muted}"`);
   body += text(744, 332, 'Less', `font-size="14" fill="${ink.muted}"`);
   colors.forEach((color, i) => { body += `<rect x="${792 + i * 20}" y="320" width="12" height="12" fill="${color}"/>`; });
   body += text(900, 332, 'More', `font-size="14" fill="${ink.muted}"`);
@@ -138,6 +140,9 @@ export function renderDashboard(data) {
     const height = count / ceiling * 120;
     const fill = i === months.size - 1 ? '#a79abf' : '#5d6575';
     body += `<g><title>${xml(month)}: ${count} unique commits</title><rect x="${x}" y="${680 - height}" width="${Math.max(1, step - 8)}" height="${height}" rx="2" fill="${fill}"/></g>`;
+    if (count > 0 && (count === maximum || i === months.size - 1)) {
+      body += text(x + (step - 8) / 2, 672 - height, count.toLocaleString('en-US'), `font-size="14" text-anchor="middle" fill="${ink.secondary}" ${mono}`);
+    }
     let label = new Date(`${month}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
     if (i === 0 || i === months.size - 1) label += ` '${month.slice(2, 4)}`;
     if (i % 2 === 0 || i === months.size - 1) body += text(x + (step - 8) / 2, 708, label, `font-size="14" fill="${ink.muted}" text-anchor="middle" ${mono}`);
