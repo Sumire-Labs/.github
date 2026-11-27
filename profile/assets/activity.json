@@ -1,12 +1,11 @@
 {
   "organization": "Sumire-Labs",
-  "asOf": "2026-11-26",
-  "since": "2025-11-27",
+  "asOf": "2026-11-27",
+  "since": "2025-11-28",
   "repositories": 54,
   "stars": 58,
-  "commits": 3462,
+  "commits": 3464,
   "days": {
-    "2025-11-27": 0,
     "2025-11-28": 0,
     "2025-11-29": 1,
     "2025-11-30": 0,
@@ -370,7 +369,8 @@
     "2026-11-23": 4,
     "2026-11-24": 3,
     "2026-11-25": 0,
-    "2026-11-26": 7
+    "2026-11-26": 9,
+    "2026-11-27": 0
   },
   "languages": [
     [
@@ -412,5 +412,5 @@
   ],
   "scope": "Public repositories, including forks and archives. Unique commit SHAs on default branches, by UTC committer date; includes upstream history and automation. Languages count repositories by primary language, not bytes.",
   "mergedPRs": 3,
-  "prSince": "2026-10-28"
+  "prSince": "2026-10-29"
 }
